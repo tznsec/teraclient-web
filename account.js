@@ -200,6 +200,7 @@
   const profileDrop = document.getElementById("accProfileDrop");
   const profileSkinInp = document.getElementById("accUpdateSkin");
   const profileMsg = document.getElementById("accProfileMsg");
+  const adminLink = document.getElementById("accAdminLink");
   const lockerEl = document.getElementById("accLocker");
   const lockerGrid = document.getElementById("accLockerGrid");
   const lockerCount = document.getElementById("accLockerCount");
@@ -376,6 +377,7 @@
     if (logged) {
       claimedSet = new Set(Array.isArray(user.claimedItems) ? user.claimedItems : []);
       userCoins = typeof user.coins === "number" ? user.coins : 150;
+      if (adminLink) adminLink.hidden = user.role !== "admin";
       updateCoinsUi();
       if (profileName) profileName.textContent = user.username;
       setPreview(user.username, user.skinBase64, user.skinBase64 ? "Aktywny skin konta" : "Domyślny skin Steve");
@@ -383,6 +385,7 @@
     } else {
       claimedSet = new Set();
       userCoins = 0;
+      if (adminLink) adminLink.hidden = true;
       updateCoinsUi();
       setPreview(userInp?.value.trim() || "Gość", pendingSkinDataUrl, pendingSkinDataUrl ? "Wybrany skin PNG" : "Domyślny skin Steve");
     }

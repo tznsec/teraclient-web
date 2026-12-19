@@ -1140,6 +1140,82 @@ button, input, select { font-family: inherit; }
   background: #232323;
   color: #9ca3af;
 }
+/* Admin & Community Configs subpages */
+.admin-shell {
+  width: 100%;
+  max-width: 920px;
+  padding: 24px;
+}
+.admin-shell h1 { margin: 0 0 4px; font-size: 20px; text-shadow: 2px 2px 0 #000; }
+.admin-search {
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #a0a0a0;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  font-family: inherit;
+  min-width: 170px;
+}
+.admin-search:focus { border-color: var(--accent); outline: none; }
+.admin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 14px;
+}
+.admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #080808;
+  border: 2px solid #4a4a4a;
+}
+.admin-row.is-banned { border-color: #ef4444; background: rgba(60, 12, 12, 0.45); }
+.admin-info { display: flex; flex-direction: column; gap: 2px; }
+.admin-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.admin-coin-input {
+  width: 100px;
+  background: #000000;
+  color: #fde047;
+  border: 2px solid #a0a0a0;
+  padding: 5px 8px;
+  font-size: 12.5px;
+  font-family: inherit;
+}
+.btn-danger {
+  background: #991b1b;
+  color: #ffffff;
+  box-shadow: inset 2px 2px 0 #ef4444, inset -2px -2px 0 #450a0a;
+}
+.cfg-upload-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0 8px;
+}
+.cfg-code-area {
+  grid-column: 1 / -1;
+  min-height: 74px;
+  background: #000000;
+  color: #8fb396;
+  border: 2px solid #a0a0a0;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  font-family: inherit;
+  resize: vertical;
+}
+.cfg-upload-form .btn { grid-column: 1 / -1; justify-self: start; }
+.cfg-community-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.cfg-desc-text { margin: 6px 0 0; }
+
 /* Update banner */
 .update-banner {
   padding: 16px 20px;

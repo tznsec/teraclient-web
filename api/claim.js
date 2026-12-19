@@ -22,9 +22,10 @@ module.exports = async (req, res) => {
     const usernameLower = String(sess.username || "").toLowerCase();
     const user = await users.findOne(
       { usernameLower },
-      { projection: { coins: 1, claimedItems: 1 } }
+      { projection: { coins: 1, claimedItems: 1, banned: 1 } }
     );
     if (!user) return res.status(404).json({ error: "Konto nie istnieje." });
+    if (user.banned === true) return res.status(403).json({ error: "Konto zablokowane." });
 
     const claimed = Array.isArray(user.claimedItems) ? user.claimedItems : [...STARTER_ITEMS];
     const coins = typeof user.coins === "number" ? user.coins : WELCOME_COINS;

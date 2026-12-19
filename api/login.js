@@ -19,6 +19,9 @@ module.exports = async (req, res) => {
     if (!user || !verifyPassword(password, user.passwordHash)) {
       return res.status(401).json({ error: "Błędny nick lub hasło." });
     }
+    if (user.banned === true) {
+      return res.status(403).json({ error: "To konto zostało zablokowane przez administratora." });
+    }
 
     const token = signToken({
       sub: String(user._id),
@@ -31,7 +34,10 @@ module.exports = async (req, res) => {
       token,
       user: {
         username: user.username,
+        role: user.role || "user",
         skinBase64: user.skinBase64 || null,
+        coins: typeof user.coins === "number" ? user.coins : 150,
+        claimedItems: Array.isArray(user.claimedItems) ? user.claimedItems : [],
         createdAt: user.createdAt,
       },
     });

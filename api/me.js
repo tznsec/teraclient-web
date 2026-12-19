@@ -18,6 +18,9 @@ module.exports = async (req, res) => {
     if (!user) {
       return res.status(401).json({ error: "Konto nie istnieje." });
     }
+    if (user.banned === true) {
+      return res.status(403).json({ error: "Konto zostało zablokowane przez administratora." });
+    }
     const claimed = Array.isArray(user.claimedItems) && user.claimedItems.length > 0
       ? user.claimedItems
       : STARTER_ITEMS;
@@ -25,6 +28,7 @@ module.exports = async (req, res) => {
     return res.status(200).json({
       user: {
         username: user.username,
+        role: user.role || "user",
         skinBase64: user.skinBase64 || null,
         claimedItems: claimed,
         coins,

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin Panel — TeraClient</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="acc-body">
+    <div class="acc-backdrop" aria-hidden="true"></div>
+    <header class="nav" id="mainNav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/">
+          <img src="assets/logo.png" alt="TeraClient" />
+          <span class="brand-name">TeraClient</span>
+          <span class="brand-by">ADMIN</span>
+        </a>
+        <div class="nav-actions">
+          <a class="btn btn-ghost btn-sm" href="/configs">Configi</a>
+          <a class="btn btn-ghost btn-sm" href="/account">Konto</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="acc-main">
+      <section class="spot-card admin-shell">
+        <div class="acc-locker-head">
+          <div>
+            <h1>Panel administratora</h1>
+            <p class="dl-size">Blokowanie / odblokowywanie kont i zmiana salda TeraCoins.</p>
+          </div>
+          <div class="acc-locker-actions">
+            <input class="admin-search" id="adminSearch" type="text" placeholder="Szukaj nicku..." />
+            <button class="btn btn-ghost btn-sm" id="adminRefresh" type="button">Odśwież</button>
+          </div>
+        </div>
+        <div class="acc-msg" id="adminMsg" role="status"></div>
+        <div class="admin-list" id="adminList"></div>
+      </section>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

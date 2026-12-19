@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Configi społeczności — TeraClient</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="acc-body">
+    <div class="acc-backdrop" aria-hidden="true"></div>
+    <header class="nav" id="mainNav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/">
+          <img src="assets/logo.png" alt="TeraClient" />
+          <span class="brand-name">TeraClient</span>
+          <span class="brand-by">CONFIGI</span>
+        </a>
+        <div class="nav-actions">
+          <a class="btn btn-ghost btn-sm" href="/">Strona główna</a>
+          <a class="btn btn-primary btn-sm" href="/account">Konto</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="acc-main">
+      <section class="spot-card admin-shell">
+        <div class="acc-locker-head">
+          <div>
+            <h1>Configi społeczności</h1>
+            <p class="dl-size">Wrzucaj swoje kody <code>TERA:</code> i wyszukuj configi innych graczy.</p>
+          </div>
+          <div class="acc-locker-actions">
+            <input class="admin-search" id="cfgSearch" type="text" placeholder="Szukaj configu..." />
+            <button class="btn btn-ghost btn-sm" id="cfgSearchBtn" type="button">Szukaj</button>
+          </div>
+        </div>
+
+        <form class="cfg-upload-form" id="cfgUploadForm">
+          <input class="admin-search" id="cfgName" type="text" maxlength="32" placeholder="Nazwa configu" required />
+          <input class="admin-search" id="cfgDesc" type="text" maxlength="120" placeholder="Krótki opis (np. PvP, FPS, Xmas)" />
+          <textarea class="cfg-code-area" id="cfgCode" placeholder="Wklej kod TERA:..." required></textarea>
+          <button class="btn btn-primary btn-sm" id="cfgUploadBtn" type="submit">Wrzuć config</button>
+        </form>
+        <div class="acc-msg" id="cfgMsg" role="status"></div>
+
+        <div class="cfg-community-grid" id="cfgList"></div>
+      </section>
+    </main>
+
+    <script src="configs.js"></script>
+  </body>
+</html>
