@@ -1053,3 +1053,54 @@ button, input, select { font-family: inherit; }
   .acc-preview-col { border-right: 0; border-bottom: 2px solid #444444; }
   .acc-form-col { padding: 22px 18px; }
 }
+
+/* Claimable Locker Panel (/account) */
+.acc-locker {
+  width: 100%;
+  max-width: 880px;
+  margin-top: 18px;
+  padding: 22px 24px;
+}
+.acc-locker[hidden] { display: none; }
+.acc-locker-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.acc-locker-head h2 { margin: 0 0 4px; font-size: 18px; text-shadow: 2px 2px 0 #000; }
+.acc-locker-head p { margin: 0; }
+.acc-locker-actions { display: flex; align-items: center; gap: 10px; }
+.acc-locker-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.acc-locker-tabs .btn.active {
+  background: #5b7862;
+  box-shadow: inset 2px 2px 0 #8fb396, inset -2px -2px 0 #374a3b;
+}
+.acc-locker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px;
+  max-height: 420px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.acc-item-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  background: #080808;
+  border: 2px solid #4a4a4a;
+}
+.acc-item-card.claimed { border-color: #5b7862; }
+.acc-item-name { font-size: 12.5px; font-weight: 700; word-break: break-word; }
+.acc-item-slot { font-size: 10.5px; color: var(--muted); text-transform: uppercase; }
+.acc-item-btn { width: 100%; justify-content: center; }
+.acc-item-btn.claimed {
+  background: #374a3b;
+  color: #cfe8d5;
+  cursor: default;
+}

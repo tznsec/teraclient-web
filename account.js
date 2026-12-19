@@ -200,10 +200,98 @@
   const profileDrop = document.getElementById("accProfileDrop");
   const profileSkinInp = document.getElementById("accUpdateSkin");
   const profileMsg = document.getElementById("accProfileMsg");
+  const lockerEl = document.getElementById("accLocker");
+  const lockerGrid = document.getElementById("accLockerGrid");
+  const lockerCount = document.getElementById("accLockerCount");
+  const claimAllBtn = document.getElementById("accClaimAll");
+  const lockerTabs = document.querySelectorAll("[data-ltab]");
 
   let mode = new URLSearchParams(window.location.search).get("mode") === "register" ? "register" : "login";
   let pendingSkinDataUrl = null;
   let currentUser = null;
+  let catalog = null;
+  let claimedSet = new Set();
+  let activeLockerTab = "cosmetics";
+
+  function renderLocker() {
+    if (!lockerEl || !lockerGrid || !catalog) return;
+    lockerCount.textContent = `${claimedSet.size} odebranych`;
+    let items = [];
+    if (activeLockerTab === "cosmetics") {
+      items = catalog.cosmetics.map((c) => ({ key: `cosmetic:${c.id}`, name: c.name, sub: c.slot }));
+    } else if (activeLockerTab === "emotes") {
+      items = catalog.emotes.map((e) => ({ key: `emote:${e}`, name: e.replace(/_/g, " "), sub: "emotka" }));
+    } else {
+      items = catalog.killEffects.map((k) => ({ key: `killeffect:${k}`, name: k, sub: "kill efekt" }));
+    }
+    lockerGrid.innerHTML = "";
+    items.forEach((it) => {
+      const isClaimed = claimedSet.has(it.key);
+      const card = document.createElement("div");
+      card.className = "acc-item-card" + (isClaimed ? " claimed" : "");
+      card.innerHTML = `<div><div class="acc-item-name"></div><div class="acc-item-slot"></div></div>`;
+      card.querySelector(".acc-item-name").textContent = it.name;
+      card.querySelector(".acc-item-slot").textContent = it.sub;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-sm acc-item-btn" + (isClaimed ? " claimed" : " btn-primary");
+      btn.textContent = isClaimed ? "Odebrane" : "Odbierz";
+      btn.disabled = isClaimed;
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        btn.textContent = "...";
+        const r = await fetch("/api/claim", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ item: it.key }),
+        }).catch(() => null);
+        const d = r ? await r.json().catch(() => ({})) : {};
+        if (r && r.ok && Array.isArray(d.claimedItems)) {
+          claimedSet = new Set(d.claimedItems);
+          renderLocker();
+        } else {
+          btn.disabled = false;
+          btn.textContent = "Odbierz";
+        }
+      });
+      card.appendChild(btn);
+      lockerGrid.appendChild(card);
+    });
+  }
+
+  async function ensureCatalog() {
+    if (catalog) return renderLocker();
+    const r = await fetch("/api/catalog").catch(() => null);
+    if (r && r.ok) {
+      catalog = await r.json();
+      renderLocker();
+    }
+  }
+
+  lockerTabs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeLockerTab = btn.dataset.ltab;
+      lockerTabs.forEach((b) => b.classList.toggle("active", b === btn));
+      renderLocker();
+    });
+  });
+
+  claimAllBtn?.addEventListener("click", async () => {
+    claimAllBtn.disabled = true;
+    claimAllBtn.textContent = "Odbieranie...";
+    const r = await fetch("/api/claim", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ all: true }),
+    }).catch(() => null);
+    const d = r ? await r.json().catch(() => ({})) : {};
+    if (r && r.ok && Array.isArray(d.claimedItems)) {
+      claimedSet = new Set(d.claimedItems);
+      renderLocker();
+    }
+    claimAllBtn.disabled = false;
+    claimAllBtn.textContent = "Odbierz wszystkie";
+  });
 
   function setPreview(nick, skinUrl, subText) {
     if (previewNick) previewNick.textContent = nick || "Gość";
@@ -243,10 +331,14 @@
     const logged = !!user;
     if (authView) authView.hidden = logged;
     if (profileView) profileView.hidden = !logged;
+    if (lockerEl) lockerEl.hidden = !logged;
     if (logged) {
+      claimedSet = new Set(Array.isArray(user.claimedItems) ? user.claimedItems : []);
       if (profileName) profileName.textContent = user.username;
       setPreview(user.username, user.skinBase64, user.skinBase64 ? "Aktywny skin konta" : "Domyślny skin Steve");
+      ensureCatalog();
     } else {
+      claimedSet = new Set();
       setPreview(userInp?.value.trim() || "Gość", pendingSkinDataUrl, pendingSkinDataUrl ? "Wybrany skin PNG" : "Domyślny skin Steve");
     }
   }

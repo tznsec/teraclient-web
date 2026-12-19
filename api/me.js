@@ -1,5 +1,6 @@
 const { getDb } = require("./_lib/mongo");
 const { getSessionFromReq } = require("./_lib/auth");
+const { STARTER_ITEMS } = require("./_lib/catalog");
 
 module.exports = async (req, res) => {
   if (req.method !== "GET") {
@@ -17,10 +18,14 @@ module.exports = async (req, res) => {
     if (!user) {
       return res.status(401).json({ error: "Konto nie istnieje." });
     }
+    const claimed = Array.isArray(user.claimedItems) && user.claimedItems.length > 0
+      ? user.claimedItems
+      : STARTER_ITEMS;
     return res.status(200).json({
       user: {
         username: user.username,
         skinBase64: user.skinBase64 || null,
+        claimedItems: claimed,
         createdAt: user.createdAt,
       },
     });

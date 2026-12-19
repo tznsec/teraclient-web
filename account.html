@@ -136,6 +136,26 @@
           </div>
         </section>
       </div>
+
+      <!-- Claimable Locker Panel (shown when logged in) -->
+      <section class="spot-card acc-locker" id="accLocker" hidden>
+        <div class="acc-locker-head">
+          <div>
+            <h2>Odbierz dodatki do MC</h2>
+            <p class="dl-size">Odebrane czapki, skrzydła, emotki i kill efekty zapisują się na Twoim TeraAccount.</p>
+          </div>
+          <div class="acc-locker-actions">
+            <span class="dl-size" id="accLockerCount">0 odebranych</span>
+            <button class="btn btn-primary btn-sm" id="accClaimAll" type="button">Odbierz wszystkie</button>
+          </div>
+        </div>
+        <div class="acc-locker-tabs">
+          <button class="btn btn-sm active" data-ltab="cosmetics" type="button">Czapki i dodatki</button>
+          <button class="btn btn-sm" data-ltab="emotes" type="button">Emotki</button>
+          <button class="btn btn-sm" data-ltab="killeffects" type="button">Kill efekty</button>
+        </div>
+        <div class="acc-locker-grid" id="accLockerGrid"></div>
+      </section>
     </main>
 
     <script src="account.js"></script>
