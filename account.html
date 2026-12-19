@@ -154,10 +154,21 @@
           <button class="btn btn-sm" data-ltab="emotes" type="button">Emotki</button>
           <button class="btn btn-sm" data-ltab="killeffects" type="button">Kill efekty</button>
         </div>
-        <div class="acc-locker-grid" id="accLockerGrid"></div>
+        <div class="acc-locker-layout">
+          <div class="acc-locker-3d">
+            <div class="acc-3d-viewport" id="locker3dViewport" aria-label="Podgląd 3D"></div>
+            <div class="acc-3d-caption">
+              <strong id="locker3dLabel">Kliknij dowolny dodatek</strong>
+              <span class="dl-size">Przeciągnij, aby obrócić • scroll = zoom</span>
+            </div>
+          </div>
+          <div class="acc-locker-grid" id="accLockerGrid"></div>
+        </div>
       </section>
     </main>
 
+    <script src="vendor/three.min.js"></script>
+    <script src="locker3d.js"></script>
     <script src="account.js"></script>
   </body>
 </html>

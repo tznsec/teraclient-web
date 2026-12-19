@@ -205,6 +205,8 @@
   const lockerCount = document.getElementById("accLockerCount");
   const claimAllBtn = document.getElementById("accClaimAll");
   const lockerTabs = document.querySelectorAll("[data-ltab]");
+  const locker3dViewport = document.getElementById("locker3dViewport");
+  const locker3dLabel = document.getElementById("locker3dLabel");
 
   let mode = new URLSearchParams(window.location.search).get("mode") === "register" ? "register" : "login";
   let pendingSkinDataUrl = null;
@@ -212,32 +214,50 @@
   let catalog = null;
   let claimedSet = new Set();
   let activeLockerTab = "cosmetics";
+  let selectedItemKey = null;
+
+  function triggerPreview(it) {
+    selectedItemKey = it.key;
+    if (locker3dLabel) locker3dLabel.textContent = it.name;
+    if (!window.TeraLocker3D) return;
+    if (it.kind === "cosmetic") window.TeraLocker3D.previewCosmetic(it.id);
+    else if (it.kind === "emote") window.TeraLocker3D.previewEmote(it.id);
+    else if (it.kind === "killeffect") window.TeraLocker3D.previewKillEffect(it.id);
+  }
 
   function renderLocker() {
     if (!lockerEl || !lockerGrid || !catalog) return;
     lockerCount.textContent = `${claimedSet.size} odebranych`;
     let items = [];
     if (activeLockerTab === "cosmetics") {
-      items = catalog.cosmetics.map((c) => ({ key: `cosmetic:${c.id}`, name: c.name, sub: c.slot }));
+      items = catalog.cosmetics.map((c) => ({ kind: "cosmetic", id: c.id, key: `cosmetic:${c.id}`, name: c.name, sub: c.slot }));
     } else if (activeLockerTab === "emotes") {
-      items = catalog.emotes.map((e) => ({ key: `emote:${e}`, name: e.replace(/_/g, " "), sub: "emotka" }));
+      items = catalog.emotes.map((e) => ({ kind: "emote", id: e, key: `emote:${e}`, name: e.replace(/_/g, " "), sub: "emotka" }));
     } else {
-      items = catalog.killEffects.map((k) => ({ key: `killeffect:${k}`, name: k, sub: "kill efekt" }));
+      items = catalog.killEffects.map((k) => ({ kind: "killeffect", id: k, key: `killeffect:${k}`, name: k, sub: "kill efekt" }));
     }
     lockerGrid.innerHTML = "";
     items.forEach((it) => {
       const isClaimed = claimedSet.has(it.key);
       const card = document.createElement("div");
-      card.className = "acc-item-card" + (isClaimed ? " claimed" : "");
+      card.className = "acc-item-card" + (isClaimed ? " claimed" : "") + (selectedItemKey === it.key ? " selected" : "");
+      card.style.cursor = "pointer";
       card.innerHTML = `<div><div class="acc-item-name"></div><div class="acc-item-slot"></div></div>`;
       card.querySelector(".acc-item-name").textContent = it.name;
       card.querySelector(".acc-item-slot").textContent = it.sub;
+      card.addEventListener("click", (ev) => {
+        if (ev.target.closest("button")) return;
+        lockerGrid.querySelectorAll(".acc-item-card.selected").forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        triggerPreview(it);
+      });
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "btn btn-sm acc-item-btn" + (isClaimed ? " claimed" : " btn-primary");
       btn.textContent = isClaimed ? "Odebrane" : "Odbierz";
       btn.disabled = isClaimed;
       btn.addEventListener("click", async () => {
+        triggerPreview(it);
         btn.disabled = true;
         btn.textContent = "...";
         const r = await fetch("/api/claim", {
@@ -257,9 +277,17 @@
       card.appendChild(btn);
       lockerGrid.appendChild(card);
     });
+    if (items.length && !items.some((x) => x.key === selectedItemKey)) {
+      triggerPreview(items[0]);
+      lockerGrid.firstElementChild?.classList.add("selected");
+    }
   }
 
   async function ensureCatalog() {
+    if (window.TeraLocker3D && locker3dViewport) {
+      window.TeraLocker3D.init(locker3dViewport);
+      window.TeraLocker3D.setSkin(currentUser && currentUser.skinBase64 ? currentUser.skinBase64 : "assets/steve.png");
+    }
     if (catalog) return renderLocker();
     const r = await fetch("/api/catalog").catch(() => null);
     if (r && r.ok) {
