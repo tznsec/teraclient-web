@@ -18,8 +18,13 @@ function extractCode(input) {
   const idx = s.indexOf("code=");
   if (idx >= 0) {
     const rest = s.slice(idx + 5);
-    const code = rest.split("&")[0].trim();
-    return code || null;
+    const raw = rest.split("&")[0].trim();
+    if (!raw) return null;
+    try {
+      return decodeURIComponent(raw);
+    } catch {
+      return raw;
+    }
   }
   if (!s.includes("http") && s.length >= 12) return s;
   return null;
