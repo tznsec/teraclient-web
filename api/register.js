@@ -1,6 +1,6 @@
 const { getDb } = require("./_lib/mongo");
 const { hashPassword, signToken, setSessionCookie, isValidSkinDataUrl, readJsonBody } = require("./_lib/auth");
-const { STARTER_ITEMS } = require("./_lib/catalog");
+const { STARTER_ITEMS, WELCOME_COINS } = require("./_lib/catalog");
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
@@ -37,6 +37,7 @@ module.exports = async (req, res) => {
       passwordHash: hashPassword(password),
       skinBase64: skin || null,
       claimedItems: [...STARTER_ITEMS],
+      coins: WELCOME_COINS,
       createdAt: new Date(),
     };
     const result = await users.insertOne(doc);
@@ -54,6 +55,7 @@ module.exports = async (req, res) => {
         username: doc.username,
         skinBase64: doc.skinBase64,
         claimedItems: doc.claimedItems,
+        coins: doc.coins,
         createdAt: doc.createdAt,
       },
     });

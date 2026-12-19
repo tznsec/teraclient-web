@@ -1,6 +1,6 @@
 const { getDb } = require("./_lib/mongo");
 const { getSessionFromReq, readJsonBody } = require("./_lib/auth");
-const { ALL_KEYS, STARTER_ITEMS } = require("./_lib/catalog");
+const { PRICE_MAP, STARTER_ITEMS, WELCOME_COINS } = require("./_lib/catalog");
 
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
@@ -8,41 +8,47 @@ module.exports = async (req, res) => {
   }
   try {
     const sess = getSessionFromReq(req);
-    if (!sess) {
-      return res.status(401).json({ error: "Musisz być zalogowany." });
-    }
+    if (!sess) return res.status(401).json({ error: "Musisz być zalogowany." });
+
     const body = await readJsonBody(req);
+    const key = String(body.item || "");
+    if (!PRICE_MAP.has(key)) {
+      return res.status(400).json({ error: "Nieznany dodatek." });
+    }
+    const price = PRICE_MAP.get(key);
+
     const db = await getDb();
     const users = db.collection("users");
     const usernameLower = String(sess.username || "").toLowerCase();
-
-    let toAdd = [];
-    if (body.all === true) {
-      toAdd = Array.from(ALL_KEYS);
-    } else if (body.item) {
-      const key = String(body.item);
-      if (!ALL_KEYS.has(key)) {
-        return res.status(400).json({ error: "Nieznany dodatek." });
-      }
-      toAdd = [key];
-    } else {
-      return res.status(400).json({ error: "Brak ID dodatku." });
-    }
-
-    const updated = await users.findOneAndUpdate(
+    const user = await users.findOne(
       { usernameLower },
-      { $addToSet: { claimedItems: { $each: [...STARTER_ITEMS, ...toAdd] } } },
-      { returnDocument: "after", projection: { claimedItems: 1 } }
+      { projection: { coins: 1, claimedItems: 1 } }
     );
-    if (!updated) {
-      return res.status(404).json({ error: "Konto nie istnieje." });
+    if (!user) return res.status(404).json({ error: "Konto nie istnieje." });
+
+    const claimed = Array.isArray(user.claimedItems) ? user.claimedItems : [...STARTER_ITEMS];
+    const coins = typeof user.coins === "number" ? user.coins : WELCOME_COINS;
+
+    if (claimed.includes(key)) {
+      return res.status(200).json({ ok: true, coins, claimedItems: claimed });
     }
-    return res.status(200).json({
-      ok: true,
-      claimedItems: Array.isArray(updated.claimedItems) ? updated.claimedItems : STARTER_ITEMS,
-    });
+    if (coins < price) {
+      return res.status(402).json({
+        error: `Brakuje ${price - coins} TeraCoins (wymagane: ${price} TC).`,
+        coins,
+      });
+    }
+
+    const nextCoins = coins - price;
+    const nextClaimed = Array.from(new Set([...STARTER_ITEMS, ...claimed, key]));
+    await users.updateOne(
+      { usernameLower },
+      { $set: { coins: nextCoins, claimedItems: nextClaimed } }
+    );
+
+    return res.status(200).json({ ok: true, coins: nextCoins, claimedItems: nextClaimed });
   } catch (err) {
     console.error("claim error:", err);
-    return res.status(500).json({ error: "Błąd zapisu odebranych dodatków." });
+    return res.status(500).json({ error: "Błąd zakupu dodatku." });
   }
 };

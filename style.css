@@ -1113,6 +1113,33 @@ button, input, select { font-family: inherit; }
 .acc-3d-caption strong { font-size: 12.5px; }
 .acc-item-card.selected { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .acc-item-actions { display: flex; gap: 6px; }
+.acc-coins-pill {
+  padding: 5px 10px;
+  background: #1d1a07;
+  border: 2px solid #eab308;
+  color: #fde047;
+  font-size: 12px;
+  font-weight: 700;
+}
+.acc-rarity {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+.rarity-common { color: #cbd5e1; }
+.rarity-rare { color: #38bdf8; }
+.rarity-epic { color: #c084fc; }
+.rarity-legendary { color: #facc15; }
+.acc-item-card.rarity-border-legendary { border-color: #a16207; }
+.acc-item-card.rarity-border-epic { border-color: #7e22ce; }
+.acc-item-card.rarity-border-rare { border-color: #0369a1; }
+.acc-item-btn.locked {
+  background: #232323;
+  color: #9ca3af;
+}
 @media (max-width: 780px) {
   .acc-locker-layout { grid-template-columns: 1fr; }
 }

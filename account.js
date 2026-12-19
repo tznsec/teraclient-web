@@ -203,7 +203,8 @@
   const lockerEl = document.getElementById("accLocker");
   const lockerGrid = document.getElementById("accLockerGrid");
   const lockerCount = document.getElementById("accLockerCount");
-  const claimAllBtn = document.getElementById("accClaimAll");
+  const coinsPill = document.getElementById("accCoinsPill");
+  const earnCoinsBtn = document.getElementById("accEarnCoins");
   const lockerTabs = document.querySelectorAll("[data-ltab]");
   const locker3dViewport = document.getElementById("locker3dViewport");
   const locker3dLabel = document.getElementById("locker3dLabel");
@@ -213,12 +214,36 @@
   let currentUser = null;
   let catalog = null;
   let claimedSet = new Set();
+  let userCoins = 0;
   let activeLockerTab = "cosmetics";
   let selectedItemKey = null;
 
+  function updateCoinsUi() {
+    if (coinsPill) coinsPill.textContent = `${userCoins} TC`;
+  }
+
+  async function earnCoins(silent) {
+    if (!currentUser) return;
+    if (earnCoinsBtn && !silent) earnCoinsBtn.disabled = true;
+    const r = await fetch("/api/coins", { method: "POST" }).catch(() => null);
+    const d = r ? await r.json().catch(() => ({})) : {};
+    if (r && r.ok && typeof d.coins === "number") {
+      userCoins = d.coins;
+      updateCoinsUi();
+      if (profileMsg && !silent) {
+        profileMsg.classList.add("ok");
+        profileMsg.textContent = d.earned > 0
+          ? `Odebrano +${d.earned} TeraCoins za czas gry!`
+          : `Poczekaj ${d.waitSec || 60}s na kolejne TeraCoins.`;
+      }
+      renderLocker();
+    }
+    if (earnCoinsBtn && !silent) earnCoinsBtn.disabled = false;
+  }
+
   function triggerPreview(it) {
     selectedItemKey = it.key;
-    if (locker3dLabel) locker3dLabel.textContent = it.name;
+    if (locker3dLabel) locker3dLabel.textContent = `${it.name} (${String(it.rarity || "common").toUpperCase()})`;
     if (!window.TeraLocker3D) return;
     if (it.kind === "cosmetic") window.TeraLocker3D.previewCosmetic(it.id);
     else if (it.kind === "emote") window.TeraLocker3D.previewEmote(it.id);
@@ -227,24 +252,33 @@
 
   function renderLocker() {
     if (!lockerEl || !lockerGrid || !catalog) return;
+    updateCoinsUi();
     lockerCount.textContent = `${claimedSet.size} odebranych`;
     let items = [];
     if (activeLockerTab === "cosmetics") {
-      items = catalog.cosmetics.map((c) => ({ kind: "cosmetic", id: c.id, key: `cosmetic:${c.id}`, name: c.name, sub: c.slot }));
+      items = catalog.cosmetics.map((c) => ({ kind: "cosmetic", id: c.id, key: `cosmetic:${c.id}`, name: c.name, sub: c.slot, rarity: c.rarity || "common", price: c.price || 0 }));
     } else if (activeLockerTab === "emotes") {
-      items = catalog.emotes.map((e) => ({ kind: "emote", id: e, key: `emote:${e}`, name: e.replace(/_/g, " "), sub: "emotka" }));
+      items = catalog.emotes.map((e) => {
+        const obj = typeof e === "string" ? { id: e, name: e.replace(/_/g, " "), rarity: "common", price: 50 } : e;
+        return { kind: "emote", id: obj.id, key: `emote:${obj.id}`, name: obj.name, sub: "emotka", rarity: obj.rarity || "common", price: obj.price || 0 };
+      });
     } else {
-      items = catalog.killEffects.map((k) => ({ kind: "killeffect", id: k, key: `killeffect:${k}`, name: k, sub: "kill efekt" }));
+      items = catalog.killEffects.map((k) => {
+        const obj = typeof k === "string" ? { id: k, name: k, rarity: "rare", price: 100 } : k;
+        return { kind: "killeffect", id: obj.id, key: `killeffect:${obj.id}`, name: obj.name, sub: "kill efekt", rarity: obj.rarity || "rare", price: obj.price || 0 };
+      });
     }
     lockerGrid.innerHTML = "";
     items.forEach((it) => {
       const isClaimed = claimedSet.has(it.key);
+      const canAfford = userCoins >= it.price;
       const card = document.createElement("div");
-      card.className = "acc-item-card" + (isClaimed ? " claimed" : "") + (selectedItemKey === it.key ? " selected" : "");
+      card.className = `acc-item-card rarity-border-${it.rarity}` + (isClaimed ? " claimed" : "") + (selectedItemKey === it.key ? " selected" : "");
       card.style.cursor = "pointer";
-      card.innerHTML = `<div><div class="acc-item-name"></div><div class="acc-item-slot"></div></div>`;
+      card.innerHTML = `<div><div class="acc-item-name"></div><div class="acc-item-slot"></div><span class="acc-rarity rarity-${it.rarity}"></span></div>`;
       card.querySelector(".acc-item-name").textContent = it.name;
       card.querySelector(".acc-item-slot").textContent = it.sub;
+      card.querySelector(".acc-rarity").textContent = it.rarity;
       card.addEventListener("click", (ev) => {
         if (ev.target.closest("button")) return;
         lockerGrid.querySelectorAll(".acc-item-card.selected").forEach((c) => c.classList.remove("selected"));
@@ -253,27 +287,41 @@
       });
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "btn btn-sm acc-item-btn" + (isClaimed ? " claimed" : " btn-primary");
-      btn.textContent = isClaimed ? "Odebrane" : "Odbierz";
-      btn.disabled = isClaimed;
-      btn.addEventListener("click", async () => {
-        triggerPreview(it);
+      if (isClaimed) {
+        btn.className = "btn btn-sm acc-item-btn claimed";
+        btn.textContent = "Odebrane";
         btn.disabled = true;
-        btn.textContent = "...";
-        const r = await fetch("/api/claim", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ item: it.key }),
-        }).catch(() => null);
-        const d = r ? await r.json().catch(() => ({})) : {};
-        if (r && r.ok && Array.isArray(d.claimedItems)) {
-          claimedSet = new Set(d.claimedItems);
-          renderLocker();
-        } else {
-          btn.disabled = false;
-          btn.textContent = "Odbierz";
-        }
-      });
+      } else {
+        btn.className = "btn btn-sm acc-item-btn" + (canAfford ? " btn-primary" : " locked");
+        btn.textContent = it.price === 0 ? "Odbierz" : `${it.price} TC`;
+        btn.addEventListener("click", async () => {
+          triggerPreview(it);
+          btn.disabled = true;
+          btn.textContent = "...";
+          const r = await fetch("/api/claim", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ item: it.key }),
+          }).catch(() => null);
+          const d = r ? await r.json().catch(() => ({})) : {};
+          if (r && r.ok && Array.isArray(d.claimedItems)) {
+            claimedSet = new Set(d.claimedItems);
+            if (typeof d.coins === "number") userCoins = d.coins;
+            if (profileMsg) {
+              profileMsg.classList.add("ok");
+              profileMsg.textContent = `Odblokowano: ${it.name}!`;
+            }
+            renderLocker();
+          } else {
+            if (profileMsg) {
+              profileMsg.classList.remove("ok");
+              profileMsg.textContent = d.error || "Brak wystarczającej liczby TeraCoins.";
+            }
+            btn.disabled = false;
+            btn.textContent = it.price === 0 ? "Odbierz" : `${it.price} TC`;
+          }
+        });
+      }
       card.appendChild(btn);
       lockerGrid.appendChild(card);
     });
@@ -304,22 +352,8 @@
     });
   });
 
-  claimAllBtn?.addEventListener("click", async () => {
-    claimAllBtn.disabled = true;
-    claimAllBtn.textContent = "Odbieranie...";
-    const r = await fetch("/api/claim", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ all: true }),
-    }).catch(() => null);
-    const d = r ? await r.json().catch(() => ({})) : {};
-    if (r && r.ok && Array.isArray(d.claimedItems)) {
-      claimedSet = new Set(d.claimedItems);
-      renderLocker();
-    }
-    claimAllBtn.disabled = false;
-    claimAllBtn.textContent = "Odbierz wszystkie";
-  });
+  earnCoinsBtn?.addEventListener("click", () => earnCoins(false));
+  setInterval(() => { if (currentUser) earnCoins(true); }, 65000);
 
   function setPreview(nick, skinUrl, subText) {
     if (previewNick) previewNick.textContent = nick || "Gość";
@@ -362,11 +396,15 @@
     if (lockerEl) lockerEl.hidden = !logged;
     if (logged) {
       claimedSet = new Set(Array.isArray(user.claimedItems) ? user.claimedItems : []);
+      userCoins = typeof user.coins === "number" ? user.coins : 150;
+      updateCoinsUi();
       if (profileName) profileName.textContent = user.username;
       setPreview(user.username, user.skinBase64, user.skinBase64 ? "Aktywny skin konta" : "Domyślny skin Steve");
       ensureCatalog();
     } else {
       claimedSet = new Set();
+      userCoins = 0;
+      updateCoinsUi();
       setPreview(userInp?.value.trim() || "Gość", pendingSkinDataUrl, pendingSkinDataUrl ? "Wybrany skin PNG" : "Domyślny skin Steve");
     }
   }
