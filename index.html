@@ -33,7 +33,7 @@
           <a href="#pobierz">Pobierz</a>
         </nav>
         <div class="nav-actions">
-          <button class="btn btn-ghost btn-sm" id="navAccountBtn" type="button">Konto</button>
+          <a class="btn btn-ghost btn-sm" id="navAccountBtn" href="/account">Konto</a>
           <a class="btn btn-primary btn-nav" href="#pobierz">Pobierz</a>
         </div>
       </div>
@@ -250,28 +250,16 @@
             </div>
           </div>
 
-          <!-- TeraAccount Gate (required before downloading) -->
-          <div class="spot-card account-gate" id="accountGate">
-            <div class="acc-tabs">
-              <button class="btn btn-sm active" id="accTabLogin" type="button">Logowanie</button>
-              <button class="btn btn-sm" id="accTabReg" type="button">Rejestracja</button>
+          <!-- TeraAccount Gate (compact link to /account subpage) -->
+          <div class="spot-card account-gate-compact" id="accountGate">
+            <div class="acc-gate-copy">
+              <strong>Wymagane konto TeraAccount</strong>
+              <span class="dl-size">Zaloguj się lub utwórz konto na osobnej stronie, aby pobrać pliki.</span>
             </div>
-            <form class="acc-form" id="accForm" autocomplete="off">
-              <label class="acc-field">
-                <span>Nick</span>
-                <input id="accUser" type="text" minlength="3" maxlength="20" required />
-              </label>
-              <label class="acc-field">
-                <span>Hasło</span>
-                <input id="accPass" type="password" minlength="6" required />
-              </label>
-              <label class="acc-field" id="accSkinField" hidden>
-                <span>Skin (.png, opcjonalnie)</span>
-                <input id="accSkin" type="file" accept="image/png" />
-              </label>
-              <button class="btn btn-primary btn-sm" id="accSubmit" type="submit">Zaloguj się</button>
-            </form>
-            <div class="acc-msg" id="accMsg"></div>
+            <div class="acc-gate-btns">
+              <a class="btn btn-primary btn-sm" href="/account?mode=login">Zaloguj się</a>
+              <a class="btn btn-ghost btn-sm" href="/account?mode=register">Rejestracja</a>
+            </div>
           </div>
 
           <!-- Logged-in TeraAccount bar -->
@@ -284,10 +272,7 @@
               </div>
             </div>
             <div class="acc-actions">
-              <label class="btn btn-ghost btn-sm">
-                Zmień skin
-                <input id="accUpdateSkin" type="file" accept="image/png" hidden />
-              </label>
+              <a class="btn btn-ghost btn-sm" href="/account">Profil i skin</a>
               <button class="btn btn-ghost btn-sm" id="accLogout" type="button">Wyloguj</button>
             </div>
           </div>

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TeraAccount — TeraClient</title>
+    <meta name="description" content="Logowanie i rejestracja konta TeraAccount." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="acc-body">
+    <div class="acc-backdrop" aria-hidden="true"></div>
+
+    <header class="nav" id="mainNav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="/">
+          <img src="assets/logo.png" alt="TeraClient" />
+          <span class="brand-name">TeraClient</span>
+          <span class="brand-by">tznsec</span>
+        </a>
+        <div class="nav-actions">
+          <a class="btn btn-ghost btn-sm" href="/">← Strona główna</a>
+          <a class="btn btn-primary btn-sm" href="/#pobierz">Pobierz</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="acc-main">
+      <div class="acc-shell spot-card">
+        <!-- Left column: Live Skin Preview -->
+        <aside class="acc-preview-col">
+          <div class="acc-preview-stage">
+            <canvas id="skinBodyCanvas" width="160" height="240" aria-label="Podgląd skina"></canvas>
+            <div class="acc-preview-floor" aria-hidden="true"></div>
+          </div>
+          <div class="acc-preview-meta">
+            <img class="acc-head" id="accPreviewHead" src="assets/steve.png" alt="" />
+            <div>
+              <div class="acc-preview-nick" id="accPreviewNick">Gość</div>
+              <div class="acc-preview-sub" id="accPreviewSub">Domyślny skin Steve</div>
+            </div>
+          </div>
+          <div class="acc-preview-hints">
+            <span>Format: PNG 64×64 lub 64×32</span>
+            <span>Maksymalny rozmiar: 250 KB</span>
+          </div>
+        </aside>
+
+        <!-- Right column: Auth Forms OR Profile Dashboard -->
+        <section class="acc-form-col">
+          <!-- Logged-out state -->
+          <div id="accAuthView">
+            <div class="acc-heading">
+              <h1 id="accTitle">Zaloguj się</h1>
+              <p id="accSubtitle">Konto TeraAccount odblokowuje pobieranie oraz launcher.</p>
+            </div>
+
+            <div class="acc-tabs acc-tabs-full" role="tablist">
+              <button class="btn btn-sm active" id="accTabLogin" type="button" role="tab">Logowanie</button>
+              <button class="btn btn-sm" id="accTabReg" type="button" role="tab">Rejestracja</button>
+            </div>
+
+            <form class="acc-form-stack" id="accForm" autocomplete="off">
+              <label class="acc-field-full">
+                <span>Nick (3–20 znaków: litery, cyfry, _, -)</span>
+                <input id="accUser" type="text" minlength="3" maxlength="20" pattern="[A-Za-z0-9_-]{3,20}" placeholder="np. tznsec" required />
+              </label>
+
+              <label class="acc-field-full">
+                <span>Hasło</span>
+                <div class="acc-pass-wrap">
+                  <input id="accPass" type="password" minlength="6" placeholder="Minimum 6 znaków" required />
+                  <button class="acc-eye-btn" id="accTogglePass" type="button" aria-label="Pokaż lub ukryj hasło">Pokaż</button>
+                </div>
+              </label>
+
+              <label class="acc-field-full" id="accPassConfirmField" hidden>
+                <span>Powtórz hasło</span>
+                <input id="accPassConfirm" type="password" minlength="6" placeholder="Wpisz hasło ponownie" />
+              </label>
+
+              <div class="acc-field-full" id="accSkinField" hidden>
+                <span>Skin postaci (.png, opcjonalnie)</span>
+                <div class="acc-dropzone" id="accDropzone">
+                  <input id="accSkin" type="file" accept="image/png" hidden />
+                  <div class="acc-drop-info">
+                    <strong id="accSkinLabel">Kliknij lub upuść plik PNG</strong>
+                    <span class="dl-size">Zobaczysz podgląd po lewej stronie</span>
+                  </div>
+                  <button class="btn btn-ghost btn-sm" id="accSkinClear" type="button" hidden>Usuń</button>
+                </div>
+              </div>
+
+              <div class="acc-msg" id="accMsg" role="alert"></div>
+
+              <button class="btn btn-primary acc-submit-btn" id="accSubmit" type="submit">Zaloguj się</button>
+            </form>
+
+            <div class="acc-switch-line">
+              <span id="accSwitchText">Nie masz jeszcze konta?</span>
+              <button class="acc-text-btn" id="accSwitchBtn" type="button">Zarejestruj się</button>
+            </div>
+          </div>
+
+          <!-- Logged-in state -->
+          <div id="accProfileView" hidden>
+            <div class="acc-heading">
+              <h1>TeraAccount</h1>
+              <p>Sesja jest aktywna — możesz pobierać pliki i logować się w launcherze.</p>
+            </div>
+
+            <div class="acc-stat-grid">
+              <div class="acc-stat-box">
+                <span class="dl-size">Nick</span>
+                <strong id="accProfileName">—</strong>
+              </div>
+              <div class="acc-stat-box">
+                <span class="dl-size">Status</span>
+                <strong class="acc-status-ok">Aktywne</strong>
+              </div>
+            </div>
+
+            <div class="acc-dropzone acc-dropzone-profile" id="accProfileDrop">
+              <input id="accUpdateSkin" type="file" accept="image/png" hidden />
+              <div class="acc-drop-info">
+                <strong>Zmień skin (.png)</strong>
+                <span class="dl-size">Kliknij lub upuść nowy plik, maks. 250 KB</span>
+              </div>
+            </div>
+
+            <div class="acc-msg" id="accProfileMsg" role="status"></div>
+
+            <div class="acc-profile-actions">
+              <a class="btn btn-primary acc-submit-btn" href="/#pobierz">Przejdź do pobierania</a>
+              <button class="btn btn-ghost acc-submit-btn" id="accLogout" type="button">Wyloguj się</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script src="account.js"></script>
+  </body>
+</html>
