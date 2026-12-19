@@ -202,6 +202,8 @@
   const profileMsg = document.getElementById("accProfileMsg");
   const adminLink = document.getElementById("accAdminLink");
   const msStatusEl = document.getElementById("accMsStatus");
+  const msToggleBtn = document.getElementById("accMsToggle");
+  const msHintEl = document.getElementById("accMsHint");
   const msUnlinkBtn = document.getElementById("accMsUnlink");
   const msLinkForm = document.getElementById("accMsLinkForm");
   const msInput = document.getElementById("accMsInput");
@@ -211,12 +213,30 @@
   function applyMsState(ms) {
     const linked = !!(ms && ms.linked && ms.mcName);
     if (msStatusEl) {
-      msStatusEl.textContent = linked ? `Połączone: ${ms.mcName}` : "Niepołączone";
-      msStatusEl.style.color = linked ? "#8fb396" : "#f59e0b";
+      msStatusEl.textContent = linked
+        ? `Połączone (Premium): ${ms.mcName}`
+        : "Tryb Non-Premium (konto Microsoft nie jest wymagane)";
+      msStatusEl.style.color = linked ? "#8fb396" : "#94a3b8";
     }
     if (msUnlinkBtn) msUnlinkBtn.hidden = !linked;
-    if (msLinkForm) msLinkForm.hidden = linked;
+    if (msToggleBtn) {
+      msToggleBtn.hidden = linked;
+      msToggleBtn.textContent = "Połącz Premium (opcjonalnie)";
+    }
+    if (msHintEl) msHintEl.hidden = linked;
+    if (msLinkForm) {
+      msLinkForm.hidden = true;
+      msLinkForm.style.display = "none";
+    }
   }
+
+  msToggleBtn?.addEventListener("click", () => {
+    if (!msLinkForm) return;
+    const opening = msLinkForm.hidden;
+    msLinkForm.hidden = !opening;
+    msLinkForm.style.display = opening ? "flex" : "none";
+    msToggleBtn.textContent = opening ? "Ukryj opcję Premium" : "Połącz Premium (opcjonalnie)";
+  });
 
   msSubmitBtn?.addEventListener("click", async () => {
     const val = (msInput?.value || "").trim();
