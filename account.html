@@ -127,6 +127,23 @@
               </div>
             </div>
 
+            <div class="acc-stat-box" id="accMsBox" style="margin-top: 10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div>
+                  <span class="dl-size">Konto Microsoft (Minecraft)</span>
+                  <div id="accMsStatus" style="font-size:13px;font-weight:700;">Niepołączone</div>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="accMsUnlink" type="button" hidden>Odłącz</button>
+              </div>
+              <div id="accMsLinkForm" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+                <a class="btn btn-ghost btn-sm" id="accMsOpen" href="https://login.live.com/oauth20_authorize.srf?client_id=00000000402b5328&response_type=code&redirect_uri=https://login.live.com/oauth20_desktop.srf&scope=XboxLive.signin%20offline_access" target="_blank" rel="noopener">1. Otwórz logowanie Microsoft</a>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <input class="admin-search" id="accMsInput" type="text" placeholder="2. Wklej URL z ?code=..." style="flex:1;min-width:160px;" />
+                  <button class="btn btn-primary btn-sm" id="accMsSubmit" type="button">Połącz</button>
+                </div>
+              </div>
+            </div>
+
             <div class="acc-msg" id="accProfileMsg" role="status"></div>
 
             <div class="acc-profile-actions">

@@ -1,7 +1,8 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/api/presence", "destination": "/api/catalog?__fn=presence" }
+    { "source": "/api/presence", "destination": "/api/catalog?__fn=presence" },
+    { "source": "/api/ms", "destination": "/api/me?__fn=ms" }
   ],
   "functions": {
     "api/*.js": {

@@ -201,7 +201,50 @@
   const profileSkinInp = document.getElementById("accUpdateSkin");
   const profileMsg = document.getElementById("accProfileMsg");
   const adminLink = document.getElementById("accAdminLink");
+  const msStatusEl = document.getElementById("accMsStatus");
+  const msUnlinkBtn = document.getElementById("accMsUnlink");
+  const msLinkForm = document.getElementById("accMsLinkForm");
+  const msInput = document.getElementById("accMsInput");
+  const msSubmitBtn = document.getElementById("accMsSubmit");
   const lockerEl = document.getElementById("accLocker");
+
+  function applyMsState(ms) {
+    const linked = !!(ms && ms.linked && ms.mcName);
+    if (msStatusEl) {
+      msStatusEl.textContent = linked ? `Połączone: ${ms.mcName}` : "Niepołączone";
+      msStatusEl.style.color = linked ? "#8fb396" : "#f59e0b";
+    }
+    if (msUnlinkBtn) msUnlinkBtn.hidden = !linked;
+    if (msLinkForm) msLinkForm.hidden = linked;
+  }
+
+  msSubmitBtn?.addEventListener("click", async () => {
+    const val = (msInput?.value || "").trim();
+    if (!val) return;
+    msSubmitBtn.disabled = true;
+    if (profileMsg) { profileMsg.classList.remove("ok"); profileMsg.textContent = "Łączenie z Microsoft / Minecraft..."; }
+    const r = await fetch("/api/ms", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: val }),
+    }).catch(() => null);
+    const d = r ? await r.json().catch(() => ({})) : {};
+    if (r && r.ok) {
+      applyMsState({ linked: true, mcName: d.mcName, mcUuid: d.mcUuid });
+      if (msInput) msInput.value = "";
+      if (profileMsg) { profileMsg.classList.add("ok"); profileMsg.textContent = `Połączono Minecraft: ${d.mcName}!`; }
+    } else if (profileMsg) {
+      profileMsg.classList.remove("ok");
+      profileMsg.textContent = d.error || "Błąd łączenia konta Microsoft.";
+    }
+    msSubmitBtn.disabled = false;
+  });
+
+  msUnlinkBtn?.addEventListener("click", async () => {
+    await fetch("/api/ms", { method: "DELETE" }).catch(() => {});
+    applyMsState({ linked: false });
+    if (profileMsg) { profileMsg.classList.add("ok"); profileMsg.textContent = "Odłączono konto Microsoft."; }
+  });
   const lockerGrid = document.getElementById("accLockerGrid");
   const lockerCount = document.getElementById("accLockerCount");
   const coinsPill = document.getElementById("accCoinsPill");
@@ -378,6 +421,7 @@
       claimedSet = new Set(Array.isArray(user.claimedItems) ? user.claimedItems : []);
       userCoins = typeof user.coins === "number" ? user.coins : 150;
       if (adminLink) adminLink.hidden = user.role !== "admin";
+      applyMsState(user.ms || { linked: false });
       updateCoinsUi();
       if (profileName) profileName.textContent = user.username;
       setPreview(user.username, user.skinBase64, user.skinBase64 ? "Aktywny skin konta" : "Domyślny skin Steve");
