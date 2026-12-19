@@ -1140,6 +1140,8 @@ button, input, select { font-family: inherit; }
   background: #232323;
   color: #9ca3af;
 }
+[hidden] { display: none !important; }
+
 /* Admin & Community Configs subpages */
 .admin-shell {
   width: 100%;
