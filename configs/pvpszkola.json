@@ -1,0 +1,595 @@
+{
+  "theme": {
+    "language": "PL",
+    "accentColor": -8286984,
+    "chroma": false,
+    "backgroundIndex": 1,
+    "bgTintColor": -8286984,
+    "bgTintStrength": 0.3,
+    "bgSpeed": 1.2,
+    "hudOpacity": 0.68,
+    "cornerRadius": 7,
+    "hudShadow": true,
+    "muteMenuMusic": true,
+    "logoStyle": 0,
+    "spotifyToken": "",
+    "spotifyClientId": "",
+    "spotifyClientSecret": "",
+    "spotifyRefreshToken": ""
+  },
+  "modules": {
+    "nobossbar": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "keystrokes": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "reach": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "noshadows": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "hats": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "scaleX": 1.0500001,
+        "offsetX": 0.0,
+        "scaleY": 1.0,
+        "offsetZ": 0.02,
+        "offset": -0.12,
+        "color": -8286984,
+        "scale": 1.0,
+        "style": 2
+      }
+    },
+    "fpsboost": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "fullbright": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "nopumpkin": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "logo": {
+      "enabled": true,
+      "x": 382.74344,
+      "y": 93.760414,
+      "scale": 2.4,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 2.4
+      }
+    },
+    "noscoreboard": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "particles": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "amount": 8.0,
+        "motion": 0,
+        "size": 1.0,
+        "color": -8286984,
+        "style": 1,
+        "speed": 1.0
+      }
+    },
+    "capes": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "style": 4
+      }
+    },
+    "sprinthud": {
+      "enabled": true,
+      "x": 896.5,
+      "y": 507.99167,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "skyfog": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "fogcolor": -12371766,
+        "skycolor": -16119512,
+        "density": 0.85,
+        "fogend": 96.0,
+        "style": 5,
+        "fogstart": 8.0
+      }
+    },
+    "worldtime": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "norain": true,
+        "time": 1
+      }
+    },
+    "cps": {
+      "enabled": true,
+      "x": 109.5,
+      "y": 4.987974,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "combo": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "clock": {
+      "enabled": true,
+      "x": 227.5,
+      "y": 9.491212,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "minparticles": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "entitydist": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "dist": 0.75
+      }
+    },
+    "cleanchat": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "handview": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "glass": false,
+        "glassA": 0.95,
+        "lrotz": 0.0,
+        "scale": 0.35,
+        "lroty": 0.0,
+        "lrotx": 0.0,
+        "glassTint": -11744784,
+        "posx": 0.2,
+        "lscale": 0.35,
+        "posy": 0.05,
+        "posz": -0.2,
+        "rotx": -12.0,
+        "lposz": -0.15,
+        "rotz": 0.0,
+        "lposx": -0.9,
+        "roty": 10.0,
+        "lposy": -0.15
+      }
+    },
+    "armor": {
+      "enabled": true,
+      "x": 317.0,
+      "y": 515.4903,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "rings": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "color": -11744784,
+        "orbital": false,
+        "ground": false,
+        "radius": 1.15,
+        "speed": 1.0,
+        "thick": 0.04
+      }
+    },
+    "fastmem": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "togglesprint": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "server": {
+      "enabled": false,
+      "x": 8.0,
+      "y": 162.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "memory": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "ping": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "nohurtcam": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "trails": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "lowfire": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "offset": -0.28
+      }
+    },
+    "speed": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "aura": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "mode": 0,
+        "intensity": 0.8,
+        "height": 1.0
+      }
+    },
+    "dynamicfov": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "lyrics": {
+      "enabled": true,
+      "x": 699.0,
+      "y": 60.97132,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": false,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "togglesneak": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "coords": {
+      "enabled": true,
+      "x": 50.5,
+      "y": 5.970397,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "direction": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "noweather": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "spotify": {
+      "enabled": true,
+      "x": 409.0,
+      "y": 39.966698,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "fps": {
+      "enabled": true,
+      "x": 172.5,
+      "y": 6.984274,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    },
+    "skinchanger": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "skin": 0
+      }
+    },
+    "zoom": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "amount": 0.28
+      }
+    },
+    "clearwater": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "crosshair": {
+      "enabled": false,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "len": 4.0,
+        "gap": 3.0,
+        "dot": true
+      }
+    },
+    "swing": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "duration": 24.0,
+        "curve": 3,
+        "crx": -38.0,
+        "style": 2,
+        "cpx": 0.0,
+        "crz": -22.0,
+        "power": 1.0,
+        "cry": 26.0,
+        "cpz": -0.1,
+        "cspin": 0.0,
+        "cpy": 0.05
+      }
+    },
+    "weaponsheen": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "intensity": 0.65,
+        "color": -8286984,
+        "style": 5
+      }
+    },
+    "noclouds": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {}
+    },
+    "wings": {
+      "enabled": true,
+      "x": 0.0,
+      "y": 0.0,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "scaleX": 1.0,
+        "offsetX": 0.0,
+        "scaleY": 1.0,
+        "offsetZ": 0.59999996,
+        "offsetY": -0.22,
+        "scale": 1.15,
+        "style": 0
+      }
+    },
+    "potions": {
+      "enabled": true,
+      "x": 457.26746,
+      "y": 424.48105,
+      "scale": 1.0,
+      "showBackground": true,
+      "settings": {
+        "border": true,
+        "bg": true,
+        "scale": 1.0
+      }
+    }
+  }
+}

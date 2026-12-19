@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TeraClient — by tznsec</title>
+    <meta name="description" content="TeraClient dla Minecraft 1.20.1–1.21.11 (Fabric & NeoForge) stworzony przez tznsec." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="preloader" id="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <img src="assets/logo.png" alt="" />
+        <span>TERACLIENT</span>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <header class="nav" id="mainNav">
+      <div class="wrap nav-inner">
+        <a class="brand" href="#top">
+          <img src="assets/logo.png" alt="TeraClient" />
+          <span class="brand-name">TeraClient</span>
+          <span class="brand-by">tznsec</span>
+        </a>
+        <nav class="nav-links" aria-label="Nawigacja">
+          <a href="#studio">3D Studio</a>
+          <a href="#configi">Configi</a>
+          <a href="#screeny">Screeny</a>
+          <a href="#pobierz">Pobierz</a>
+        </nav>
+        <div class="nav-actions">
+          <button class="btn btn-ghost btn-sm" id="navAccountBtn" type="button">Konto</button>
+          <a class="btn btn-primary btn-nav" href="#pobierz">Pobierz</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-backdrop" id="heroBackdrop" style="background-image: url('assets/waves.png')" aria-hidden="true"></div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <canvas id="heroParticles" aria-hidden="true"></canvas>
+
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <div class="hero-logo-mark" aria-hidden="true">
+              <img src="assets/logo.png" alt="" />
+            </div>
+            <h1 class="hero-title">TeraClient</h1>
+            <p class="hero-sub">by tznsec</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#pobierz">Pobierz .jar</a>
+              <a class="btn btn-ghost" href="#studio">Otwórz 3D Studio</a>
+            </div>
+            <div class="hero-wallpapers">
+              <div class="bg-dots" id="bgDots" role="group" aria-label="Motyw">
+                <button class="bg-dot active" data-bg="assets/waves.png" data-accent="#4cc9f0" data-rgb="76, 201, 240" data-name="Waves" aria-label="Waves"></button>
+                <button class="bg-dot" data-bg="assets/aurora.png" data-accent="#34d399" data-rgb="52, 211, 153" data-name="Aurora" aria-label="Aurora"></button>
+                <button class="bg-dot" data-bg="assets/horizon.png" data-accent="#f59e0b" data-rgb="245, 158, 11" data-name="Horizon" aria-label="Horizon"></button>
+                <button class="bg-dot" data-bg="assets/warp.png" data-accent="#a855f7" data-rgb="168, 85, 247" data-name="Warp" aria-label="Warp"></button>
+                <button class="bg-dot" data-bg="assets/prism.png" data-accent="#f472b6" data-rgb="244, 114, 182" data-name="Prism" aria-label="Prism"></button>
+              </div>
+              <span class="bg-name" id="bgLabel">Waves</span>
+            </div>
+            <div class="hero-ver-strip">
+              <span>1.21.11</span>
+              <span>1.21.4</span>
+              <span>1.21.1</span>
+              <span>1.20.1</span>
+              <span class="ver-sep">Fabric &amp; NeoForge</span>
+            </div>
+          </div>
+
+          <div class="tilt-stage">
+            <figure class="hero-frame" id="heroFrame">
+              <div class="hero-frame-shine" aria-hidden="true"></div>
+              <img id="heroPreviewImg" src="assets/screen-pvp.jpg" alt="TeraClient PvP" data-lightbox />
+            </figure>
+            <div class="hero-shot-tabs" id="heroShotTabs" role="group" aria-label="Podgląd">
+              <button class="shot-tab active" data-src="assets/screen-pvp.jpg" type="button">PvP</button>
+              <button class="shot-tab" data-src="assets/screen-aura.jpg" type="button">Aura</button>
+              <button class="shot-tab" data-src="assets/screen-sakura.jpg" type="button">Sakura</button>
+              <button class="shot-tab" data-src="assets/screen-sky.jpg" type="button">Niebo</button>
+              <button class="shot-tab" data-src="assets/screen-menu.png" type="button">Menu</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="studio" class="section section-studio">
+        <div class="wrap">
+          <div class="section-head section-head-row">
+            <h2>3D Studio</h2>
+            <div class="quick-presets" id="quickPresets" role="group" aria-label="Szybkie presety"></div>
+          </div>
+
+          <div class="studio-shell">
+            <div class="studio-top">
+              <div class="wheel-bar" id="wheelBar" role="tablist" aria-label="Kategorie TeraClient">
+                <span class="wheel-indicator" id="wheelIndicator" aria-hidden="true"></span>
+                <button class="wheel-tab active" data-cat="visuals" role="tab">Visuals</button>
+                <button class="wheel-tab" data-cat="cosmetics" role="tab">Kosmetyki</button>
+                <button class="wheel-tab" data-cat="hud" role="tab">HUD</button>
+                <button class="wheel-tab" data-cat="move" role="tab">Ruch</button>
+                <button class="wheel-tab" data-cat="perf" role="tab">Perf</button>
+                <button class="wheel-tab" data-cat="themes" role="tab">Motywy</button>
+              </div>
+
+              <div class="controls-strip" id="controlsStrip">
+                <div class="strip-mods" id="stripMods"></div>
+                <div class="strip-export">
+                  <button class="btn btn-primary btn-sm" id="wheelCopyBtn" type="button">Kopiuj TERA:</button>
+                  <button class="btn btn-ghost btn-sm" id="wheelDlBtn" type="button">.json</button>
+                </div>
+              </div>
+              <div class="settings-drawer" id="settingsDrawer" hidden></div>
+            </div>
+
+            <div class="mc-stage" id="mcStage">
+              <div class="mc-viewport" id="mcViewport" aria-label="Podgląd 3D Minecraft"></div>
+              <div class="mc-glass-overlay" id="mcGlassOverlay"></div>
+              <div class="mc-vignette" aria-hidden="true"></div>
+
+              <div class="mc-hud-tl">
+                <div class="hud-chip" id="hudFps">240 FPS</div>
+                <div class="hud-chip hud-sp" id="hudSpotify">♪ Spotify</div>
+                <div class="hud-chip hud-lyr" id="hudLyrics">TeraClient by tznsec</div>
+              </div>
+
+              <div class="mc-stage-tools">
+                <button class="stage-tool" id="pulseBtn" type="button" title="Fala uderzenia">Impuls</button>
+                <button class="stage-tool" id="snapBtn" type="button" title="Zapisz screen 3D">Foto PNG</button>
+                <button class="stage-tool active" id="orbitBtn" type="button" title="Auto-obrót kamery">Obrót</button>
+              </div>
+
+              <div class="mc-hud-bl" id="hudKeys">
+                <span>W</span>
+                <div><span>A</span><span>S</span><span>D</span></div>
+              </div>
+              <div class="mc-hud-br">
+                <span class="hud-chip" id="hudSprint">SPRINT</span>
+                <span class="hud-chip" id="hudSneak" hidden>SNEAK</span>
+              </div>
+
+              <div class="cam-bar" role="group" aria-label="Kamera">
+                <button class="cam-btn" data-cam="fp" type="button">1. osoba</button>
+                <button class="cam-btn active" data-cam="front" type="button">2. osoba</button>
+                <button class="cam-btn" data-cam="back" type="button">3. osoba</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="configi" class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Configi</h2>
+          </div>
+          <div class="cfg-dl-grid">
+            <article class="spot-card cfg-card" data-config-file="configs/chrismas.json" data-preset="CHRISTMAS MAX">
+              <div class="cfg-card-top">
+                <span class="cfg-swatch" style="background: linear-gradient(135deg, #f43f5e, #38bdf8)"></span>
+                <div>
+                  <h3>chrismas.json</h3>
+                  <span class="cfg-meta">Świąteczny</span>
+                </div>
+              </div>
+              <div class="cfg-card-actions">
+                <button class="btn btn-ghost btn-sm cfg-preview-btn" type="button">Podgląd 3D</button>
+                <button class="btn btn-ghost btn-sm cfg-copy-btn" type="button">Kopiuj kod</button>
+                <a class="btn btn-primary btn-sm" href="configs/chrismas.json" download>Pobierz</a>
+              </div>
+            </article>
+
+            <article class="spot-card cfg-card" data-config-file="configs/min.json" data-preset="OBSIDIAN">
+              <div class="cfg-card-top">
+                <span class="cfg-swatch" style="background: linear-gradient(135deg, #4cc9f0, #0f172a)"></span>
+                <div>
+                  <h3>min.json</h3>
+                  <span class="cfg-meta">Minimalny</span>
+                </div>
+              </div>
+              <div class="cfg-card-actions">
+                <button class="btn btn-ghost btn-sm cfg-preview-btn" type="button">Podgląd 3D</button>
+                <button class="btn btn-ghost btn-sm cfg-copy-btn" type="button">Kopiuj kod</button>
+                <a class="btn btn-primary btn-sm" href="configs/min.json" download>Pobierz</a>
+              </div>
+            </article>
+
+            <article class="spot-card cfg-card" data-config-file="configs/pvpszkola.json" data-preset="PURPLE VOID">
+              <div class="cfg-card-top">
+                <span class="cfg-swatch" style="background: linear-gradient(135deg, #a855f7, #ec4899)"></span>
+                <div>
+                  <h3>pvpszkola.json</h3>
+                  <span class="cfg-meta">PvP</span>
+                </div>
+              </div>
+              <div class="cfg-card-actions">
+                <button class="btn btn-ghost btn-sm cfg-preview-btn" type="button">Podgląd 3D</button>
+                <button class="btn btn-ghost btn-sm cfg-copy-btn" type="button">Kopiuj kod</button>
+                <a class="btn btn-primary btn-sm" href="configs/pvpszkola.json" download>Pobierz</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="screeny" class="section">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Screeny</h2>
+          </div>
+
+          <div class="gallery">
+            <figure class="shot shot-7 spot-card">
+              <img src="assets/screen-pvp.jpg" alt="TeraClient PvP" data-lightbox />
+            </figure>
+            <figure class="shot shot-5 spot-card">
+              <img src="assets/screen-aura.jpg" alt="TeraClient Aura" data-lightbox />
+            </figure>
+            <figure class="shot shot-4 spot-card">
+              <img src="assets/screen-sakura.jpg" alt="TeraClient Sakura" data-lightbox />
+            </figure>
+            <figure class="shot shot-4 spot-card">
+              <img src="assets/screen-sky.jpg" alt="TeraClient Niebo" data-lightbox />
+            </figure>
+            <figure class="shot shot-4 spot-card">
+              <img src="assets/screen-menu.png" alt="TeraClient Menu" data-lightbox />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="pobierz" class="section section-last">
+        <div class="wrap">
+          <div class="section-head section-head-row">
+            <h2>Pobierz</h2>
+            <div class="dl-head-actions">
+              <button class="btn btn-ghost btn-sm" id="copyModsPath" type="button">Kopiuj ścieżkę mods</button>
+              <div class="filter-bar" id="dlFilterBar" role="group" aria-label="Filtr loadera">
+              <button class="filter-btn active" data-filter="all" type="button">Wszystkie</button>
+              <button class="filter-btn" data-filter="fabric" type="button">Fabric</button>
+              <button class="filter-btn" data-filter="neoforge" type="button">NeoForge</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TeraAccount Gate (required before downloading) -->
+          <div class="spot-card account-gate" id="accountGate">
+            <div class="acc-tabs">
+              <button class="btn btn-sm active" id="accTabLogin" type="button">Logowanie</button>
+              <button class="btn btn-sm" id="accTabReg" type="button">Rejestracja</button>
+            </div>
+            <form class="acc-form" id="accForm" autocomplete="off">
+              <label class="acc-field">
+                <span>Nick</span>
+                <input id="accUser" type="text" minlength="3" maxlength="20" required />
+              </label>
+              <label class="acc-field">
+                <span>Hasło</span>
+                <input id="accPass" type="password" minlength="6" required />
+              </label>
+              <label class="acc-field" id="accSkinField" hidden>
+                <span>Skin (.png, opcjonalnie)</span>
+                <input id="accSkin" type="file" accept="image/png" />
+              </label>
+              <button class="btn btn-primary btn-sm" id="accSubmit" type="submit">Zaloguj się</button>
+            </form>
+            <div class="acc-msg" id="accMsg"></div>
+          </div>
+
+          <!-- Logged-in TeraAccount bar -->
+          <div class="spot-card account-bar" id="accountBar" hidden>
+            <div class="acc-profile">
+              <img class="acc-head" id="accHead" src="assets/steve.png" alt="" />
+              <div>
+                <div class="acc-name" id="accName">—</div>
+                <div class="dl-size">TeraAccount aktywne</div>
+              </div>
+            </div>
+            <div class="acc-actions">
+              <label class="btn btn-ghost btn-sm">
+                Zmień skin
+                <input id="accUpdateSkin" type="file" accept="image/png" hidden />
+              </label>
+              <button class="btn btn-ghost btn-sm" id="accLogout" type="button">Wyloguj</button>
+            </div>
+          </div>
+
+          <div id="downloadsWrap" class="downloads-locked">
+          <a class="spot-card launcher-banner" data-dl-key="setup" href="/api/download?file=setup">
+            <div class="launcher-banner-left">
+              <img src="assets/logo.png" alt="" />
+              <div>
+                <div class="launcher-banner-title">
+                  <span>TeraClient Setup</span>
+                </div>
+                <span class="dl-size">Instalator: Rust (.exe / dev) i Python (.exe / .py)</span>
+              </div>
+            </div>
+            <span class="btn btn-primary btn-sm">Pobierz instalator</span>
+          </a>
+
+          <div class="dl-grid" id="dlGrid">
+            <a class="spot-card dl-card dl-card-featured" data-loader="fabric" data-dl-key="1.21.11-fabric" href="/api/download?file=1.21.11-fabric">
+              <div class="dl-head">
+                <span class="dl-ver">1.21.11</span>
+              </div>
+              <span class="dl-loader">Fabric</span>
+              <div class="dl-foot">
+                <span class="dl-size">5.97 MB, Java 21</span>
+                <span class="dl-act">Pobierz</span>
+              </div>
+            </a>
+
+            <a class="spot-card dl-card" data-loader="neoforge" data-dl-key="1.21.11-neoforge" href="/api/download?file=1.21.11-neoforge">
+              <div class="dl-head">
+                <span class="dl-ver">1.21.11</span>
+              </div>
+              <span class="dl-loader">NeoForge</span>
+              <div class="dl-foot">
+                <span class="dl-size">5.97 MB, Java 21</span>
+                <span class="dl-act">Pobierz</span>
+              </div>
+            </a>
+
+            <a class="spot-card dl-card" data-loader="fabric" data-dl-key="1.21.4-fabric" href="/api/download?file=1.21.4-fabric">
+              <div class="dl-head">
+                <span class="dl-ver">1.21.4</span>
+              </div>
+              <span class="dl-loader">Fabric</span>
+              <div class="dl-foot">
+                <span class="dl-size">5.97 MB, Java 21</span>
+                <span class="dl-act">Pobierz</span>
+              </div>
+            </a>
+
+            <a class="spot-card dl-card" data-loader="fabric" data-dl-key="1.21.1-fabric" href="/api/download?file=1.21.1-fabric">
+              <div class="dl-head">
+                <span class="dl-ver">1.21.1</span>
+              </div>
+              <span class="dl-loader">Fabric</span>
+              <div class="dl-foot">
+                <span class="dl-size">5.97 MB, Java 21</span>
+                <span class="dl-act">Pobierz</span>
+              </div>
+            </a>
+
+            <a class="spot-card dl-card" data-loader="fabric" data-dl-key="1.20.1-fabric" href="/api/download?file=1.20.1-fabric">
+              <div class="dl-head">
+                <span class="dl-ver">1.20.1</span>
+              </div>
+              <span class="dl-loader">Fabric</span>
+              <div class="dl-foot">
+                <span class="dl-size">5.97 MB, Java 17</span>
+                <span class="dl-act">Pobierz</span>
+              </div>
+            </a>
+          </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <img src="assets/logo.png" alt="" />
+          <span>TeraClient by tznsec</span>
+        </div>
+        <span>1.20.1–1.21.11, Fabric i NeoForge</span>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Podgląd">
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Poprzedni">‹</button>
+      <img id="lightboxImg" src="" alt="" />
+      <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Następny">›</button>
+      <button class="lightbox-btn" id="lightboxClose" aria-label="Zamknij">×</button>
+    </div>
+
+    <script src="vendor/three.min.js"></script>
+    <script src="assets/textures.js"></script>
+    <script src="configs/codes.js"></script>
+    <script src="modules.js"></script>
+    <script src="mc3d.js"></script>
+    <script src="app.js"></script>
+    <script src="account.js"></script>
+  </body>
+</html>
