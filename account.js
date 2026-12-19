@@ -204,7 +204,6 @@
   const lockerGrid = document.getElementById("accLockerGrid");
   const lockerCount = document.getElementById("accLockerCount");
   const coinsPill = document.getElementById("accCoinsPill");
-  const earnCoinsBtn = document.getElementById("accEarnCoins");
   const lockerTabs = document.querySelectorAll("[data-ltab]");
   const locker3dViewport = document.getElementById("locker3dViewport");
   const locker3dLabel = document.getElementById("locker3dLabel");
@@ -220,25 +219,6 @@
 
   function updateCoinsUi() {
     if (coinsPill) coinsPill.textContent = `${userCoins} TC`;
-  }
-
-  async function earnCoins(silent) {
-    if (!currentUser) return;
-    if (earnCoinsBtn && !silent) earnCoinsBtn.disabled = true;
-    const r = await fetch("/api/coins", { method: "POST" }).catch(() => null);
-    const d = r ? await r.json().catch(() => ({})) : {};
-    if (r && r.ok && typeof d.coins === "number") {
-      userCoins = d.coins;
-      updateCoinsUi();
-      if (profileMsg && !silent) {
-        profileMsg.classList.add("ok");
-        profileMsg.textContent = d.earned > 0
-          ? `Odebrano +${d.earned} TeraCoins za czas gry!`
-          : `Poczekaj ${d.waitSec || 60}s na kolejne TeraCoins.`;
-      }
-      renderLocker();
-    }
-    if (earnCoinsBtn && !silent) earnCoinsBtn.disabled = false;
   }
 
   function triggerPreview(it) {
@@ -352,8 +332,7 @@
     });
   });
 
-  earnCoinsBtn?.addEventListener("click", () => earnCoins(false));
-  setInterval(() => { if (currentUser) earnCoins(true); }, 65000);
+  // Coins are awarded automatically by the TeraClient launcher while Minecraft is running.
 
   function setPreview(nick, skinUrl, subText) {
     if (previewNick) previewNick.textContent = nick || "Gość";
