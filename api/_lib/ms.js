@@ -1,8 +1,16 @@
 const { getDb } = require("./mongo");
 const { getSessionFromReq, readJsonBody } = require("./auth");
 
-const MS_CLIENT_ID = "00000000402b5328";
-const MS_REDIRECT_URI = "https://login.live.com/oauth20_desktop.srf";
+const LEGACY_MS_CLIENT_ID = "00000000402b5328";
+const LEGACY_MS_REDIRECT_URI = "https://login.live.com/oauth20_desktop.srf";
+const AUTO_REDIRECT_URI = "https://teraclient.vercel.app/api/ms";
+
+function customClientId() {
+  return String(process.env.MS_CLIENT_ID || "").trim();
+}
+function customClientSecret() {
+  return String(process.env.MS_CLIENT_SECRET || "").trim();
+}
 
 function extractCode(input) {
   const s = String(input || "").trim();
@@ -66,12 +74,32 @@ async function completeMcChain(msAccess, msRefresh) {
   };
 }
 
-async function exchangeCode(code) {
+async function exchangeCode(code, useCustom) {
+  if (useCustom && customClientId()) {
+    const form = new URLSearchParams({
+      client_id: customClientId(),
+      code,
+      grant_type: "authorization_code",
+      redirect_uri: AUTO_REDIRECT_URI,
+      scope: "XboxLive.signin offline_access",
+    });
+    if (customClientSecret()) form.set("client_secret", customClientSecret());
+    const r = await fetch("https://login.microsoftonline.com/consumers/oauth2/v2.0/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: form.toString(),
+    });
+    const tok = await r.json().catch(() => ({}));
+    if (!r.ok || !tok.access_token) {
+      throw new Error(tok.error_description || "Błąd automatycznego logowania Microsoft.");
+    }
+    return completeMcChain(tok.access_token, tok.refresh_token || "");
+  }
   const form = new URLSearchParams({
-    client_id: MS_CLIENT_ID,
+    client_id: LEGACY_MS_CLIENT_ID,
     code,
     grant_type: "authorization_code",
-    redirect_uri: MS_REDIRECT_URI,
+    redirect_uri: LEGACY_MS_REDIRECT_URI,
   });
   const r = await fetch("https://login.live.com/oauth20_token.srf", {
     method: "POST",
@@ -87,11 +115,31 @@ async function exchangeCode(code) {
 
 async function refreshMsLink(msLink) {
   if (!msLink || !msLink.refreshToken) return null;
+  if (msLink.mode === "auto" && customClientId()) {
+    const form = new URLSearchParams({
+      client_id: customClientId(),
+      refresh_token: msLink.refreshToken,
+      grant_type: "refresh_token",
+      redirect_uri: AUTO_REDIRECT_URI,
+      scope: "XboxLive.signin offline_access",
+    });
+    if (customClientSecret()) form.set("client_secret", customClientSecret());
+    const r = await fetch("https://login.microsoftonline.com/consumers/oauth2/v2.0/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: form.toString(),
+    });
+    const tok = await r.json().catch(() => ({}));
+    if (!r.ok || !tok.access_token) return null;
+    const next = await completeMcChain(tok.access_token, tok.refresh_token || msLink.refreshToken);
+    next.mode = "auto";
+    return next;
+  }
   const form = new URLSearchParams({
-    client_id: MS_CLIENT_ID,
+    client_id: LEGACY_MS_CLIENT_ID,
     refresh_token: msLink.refreshToken,
     grant_type: "refresh_token",
-    redirect_uri: MS_REDIRECT_URI,
+    redirect_uri: LEGACY_MS_REDIRECT_URI,
   });
   const r = await fetch("https://login.live.com/oauth20_token.srf", {
     method: "POST",
@@ -112,18 +160,39 @@ async function handler(req, res) {
     const usernameLower = String(sess.username || "").toLowerCase();
 
     if (req.method === "GET") {
+      // 1-click automatic OAuth start
+      if (req.query && req.query.start === "1") {
+        if (!customClientId()) {
+          return res.redirect(302, "/account?ms=need_azure");
+        }
+        const url =
+          `https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize` +
+          `?client_id=${encodeURIComponent(customClientId())}` +
+          `&response_type=code` +
+          `&redirect_uri=${encodeURIComponent(AUTO_REDIRECT_URI)}` +
+          `&scope=${encodeURIComponent("XboxLive.signin offline_access")}` +
+          `&prompt=select_account`;
+        return res.redirect(302, url);
+      }
+      // 1-click automatic OAuth callback from Microsoft
+      if (req.query && req.query.code) {
+        const msLink = await exchangeCode(String(req.query.code), true);
+        msLink.mode = "auto";
+        await users.updateOne({ usernameLower }, { $set: { msLink } });
+        return res.redirect(302, `/account?ms=ok&mc=${encodeURIComponent(msLink.mcName)}`);
+      }
       const u = await users.findOne({ usernameLower }, { projection: { msLink: 1 } });
       if (!u || !u.msLink || !u.msLink.mcName) {
-        return res.status(200).json({ linked: false });
+        return res.status(200).json({ linked: false, autoAvailable: !!customClientId() });
       }
-      return res.status(200).json({ linked: true, mcName: u.msLink.mcName, mcUuid: u.msLink.mcUuid });
+      return res.status(200).json({ linked: true, mcName: u.msLink.mcName, mcUuid: u.msLink.mcUuid, autoAvailable: !!customClientId() });
     }
 
     if (req.method === "POST") {
       const body = await readJsonBody(req);
       const code = extractCode(body.url || body.code || "");
       if (!code) return res.status(400).json({ error: "Wklej poprawny link z ?code=..." });
-      const msLink = await exchangeCode(code);
+      const msLink = await exchangeCode(code, false);
       await users.updateOne({ usernameLower }, { $set: { msLink } });
       return res.status(200).json({ ok: true, linked: true, mcName: msLink.mcName, mcUuid: msLink.mcUuid });
     }

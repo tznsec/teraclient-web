@@ -136,7 +136,8 @@
                 <button class="btn btn-ghost btn-sm" id="accMsUnlink" type="button" hidden>Odłącz</button>
               </div>
               <div id="accMsLinkForm" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
-                <a class="btn btn-ghost btn-sm" id="accMsOpen" href="https://login.live.com/oauth20_authorize.srf?client_id=00000000402b5328&response_type=code&redirect_uri=https://login.live.com/oauth20_desktop.srf&scope=XboxLive.signin%20offline_access" target="_blank" rel="noopener">1. Otwórz logowanie Microsoft</a>
+                <a class="btn btn-primary btn-sm" id="accMsAuto" href="/api/ms?start=1">Połącz Microsoft (1 kliknięcie)</a>
+                <a class="btn btn-ghost btn-sm" id="accMsOpen" href="https://login.live.com/oauth20_authorize.srf?client_id=00000000402b5328&response_type=code&redirect_uri=https://login.live.com/oauth20_desktop.srf&scope=XboxLive.signin%20offline_access" target="_blank" rel="noopener">Lub ręcznie przez ?code=</a>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <input class="admin-search" id="accMsInput" type="text" placeholder="2. Wklej URL z ?code=..." style="flex:1;min-width:160px;" />
                   <button class="btn btn-primary btn-sm" id="accMsSubmit" type="button">Połącz</button>

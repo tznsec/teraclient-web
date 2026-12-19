@@ -559,6 +559,15 @@
 
   setMode(mode);
   setPreview("Gość", null);
+  const msParam = new URLSearchParams(window.location.search).get("ms");
+  if (msParam === "ok" && profileMsg) {
+    profileMsg.classList.add("ok");
+    const mc = new URLSearchParams(window.location.search).get("mc") || "";
+    profileMsg.textContent = `Połączono konto Microsoft${mc ? `: ${mc}` : ""}!`;
+  } else if (msParam === "need_azure" && profileMsg) {
+    profileMsg.classList.remove("ok");
+    profileMsg.textContent = "Aby włączyć automatyczne 1-kliknięcie, ustaw MS_CLIENT_ID i MS_CLIENT_SECRET na Vercel (Azure App Redirect: https://teraclient.vercel.app/api/ms).";
+  }
   fetch("/api/me")
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => { if (d && d.user) showUser(d.user); })
