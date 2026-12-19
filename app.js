@@ -66,7 +66,11 @@ bgDots.forEach((dot) => {
 
 // Scroll progress beam + nav state + active section link
 const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
-const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const sections = navLinks
+  .map((a) => a.getAttribute("href"))
+  .filter((href) => href && href.startsWith("#"))
+  .map((href) => document.querySelector(href))
+  .filter(Boolean);
 function onScroll() {
   const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
   if (scrollProgress) scrollProgress.style.width = `${Math.min(100, (window.scrollY / max) * 100)}%`;
