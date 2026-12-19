@@ -53,7 +53,7 @@
             <h1 class="hero-title">TeraClient</h1>
             <p class="hero-sub">by tznsec</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" href="#pobierz">Pobierz .jar</a>
+              <a class="btn btn-primary" href="#pobierz">Pobierz launcher</a>
               <a class="btn btn-ghost" href="#studio">Otwórz 3D Studio</a>
             </div>
             <div class="hero-wallpapers">
@@ -253,14 +253,6 @@
 
           <div class="section-head section-head-row">
             <h2>Pobierz</h2>
-            <div class="dl-head-actions">
-              <button class="btn btn-ghost btn-sm" id="copyModsPath" type="button">Kopiuj ścieżkę mods</button>
-              <div class="filter-bar" id="dlFilterBar" role="group" aria-label="Filtr loadera">
-              <button class="filter-btn active" data-filter="all" type="button">Wszystkie</button>
-              <button class="filter-btn" data-filter="fabric" type="button">Fabric</button>
-              <button class="filter-btn" data-filter="neoforge" type="button">NeoForge</button>
-              </div>
-            </div>
           </div>
 
           <!-- TeraAccount Gate (compact link to /account subpage) -->
@@ -298,68 +290,24 @@
                 <div class="launcher-banner-title">
                   <span>TeraClient Setup</span>
                 </div>
-                <span class="dl-size">Instalator: Rust (.exe / dev) i Python (.exe / .py)</span>
+                <span class="dl-size">Instalator: Rust (.exe / dev) i Python (.exe / .py) — zawiera wszystkie wersje</span>
               </div>
             </div>
             <span class="btn btn-primary btn-sm">Pobierz instalator</span>
           </a>
 
-          <div class="dl-grid" id="dlGrid">
-            <a class="spot-card dl-card dl-card-featured" data-loader="fabric" data-dl-key="1.21.11-fabric" href="/api/download?file=1.21.11-fabric">
-              <div class="dl-head">
-                <span class="dl-ver">1.21.11</span>
+          <a class="spot-card launcher-banner" data-dl-key="launcher" href="/api/download?file=launcher">
+            <div class="launcher-banner-left">
+              <img src="assets/logo.png" alt="" />
+              <div>
+                <div class="launcher-banner-title">
+                  <span>TeraClient Launcher</span>
+                </div>
+                <span class="dl-size">Sam launcher (Rust .exe) — zarządza wersjami 1.20.1–1.21.11 automatycznie</span>
               </div>
-              <span class="dl-loader">Fabric</span>
-              <div class="dl-foot">
-                <span class="dl-size">5.97 MB, Java 21</span>
-                <span class="dl-act">Pobierz</span>
-              </div>
-            </a>
-
-            <a class="spot-card dl-card" data-loader="neoforge" data-dl-key="1.21.11-neoforge" href="/api/download?file=1.21.11-neoforge">
-              <div class="dl-head">
-                <span class="dl-ver">1.21.11</span>
-              </div>
-              <span class="dl-loader">NeoForge</span>
-              <div class="dl-foot">
-                <span class="dl-size">5.97 MB, Java 21</span>
-                <span class="dl-act">Pobierz</span>
-              </div>
-            </a>
-
-            <a class="spot-card dl-card" data-loader="fabric" data-dl-key="1.21.4-fabric" href="/api/download?file=1.21.4-fabric">
-              <div class="dl-head">
-                <span class="dl-ver">1.21.4</span>
-              </div>
-              <span class="dl-loader">Fabric</span>
-              <div class="dl-foot">
-                <span class="dl-size">5.97 MB, Java 21</span>
-                <span class="dl-act">Pobierz</span>
-              </div>
-            </a>
-
-            <a class="spot-card dl-card" data-loader="fabric" data-dl-key="1.21.1-fabric" href="/api/download?file=1.21.1-fabric">
-              <div class="dl-head">
-                <span class="dl-ver">1.21.1</span>
-              </div>
-              <span class="dl-loader">Fabric</span>
-              <div class="dl-foot">
-                <span class="dl-size">5.97 MB, Java 21</span>
-                <span class="dl-act">Pobierz</span>
-              </div>
-            </a>
-
-            <a class="spot-card dl-card" data-loader="fabric" data-dl-key="1.20.1-fabric" href="/api/download?file=1.20.1-fabric">
-              <div class="dl-head">
-                <span class="dl-ver">1.20.1</span>
-              </div>
-              <span class="dl-loader">Fabric</span>
-              <div class="dl-foot">
-                <span class="dl-size">5.97 MB, Java 17</span>
-                <span class="dl-act">Pobierz</span>
-              </div>
-            </a>
-          </div>
+            </div>
+            <span class="btn btn-ghost btn-sm">Pobierz launcher</span>
+          </a>
           </div>
         </div>
       </section>

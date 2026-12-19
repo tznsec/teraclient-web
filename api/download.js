@@ -3,11 +3,6 @@ const { getSessionFromReq } = require("./_lib/auth");
 const FILE_ENV_MAP = {
   "setup": "DOWNLOAD_URL_SETUP",
   "launcher": "DOWNLOAD_URL_LAUNCHER",
-  "1.21.11-fabric": "DOWNLOAD_URL_1_21_11_FABRIC",
-  "1.21.11-neoforge": "DOWNLOAD_URL_1_21_11_NEOFORGE",
-  "1.21.4-fabric": "DOWNLOAD_URL_1_21_4_FABRIC",
-  "1.21.1-fabric": "DOWNLOAD_URL_1_21_1_FABRIC",
-  "1.20.1-fabric": "DOWNLOAD_URL_1_20_1_FABRIC",
 };
 
 module.exports = async (req, res) => {
