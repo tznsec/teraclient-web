@@ -94,27 +94,46 @@ const EMOTE_IDS = [
   "wave_big", "worm", "yes", "zombie_walk",
 ];
 
-const EMOTES = EMOTE_IDS.map((id) => {
-  const key = `emote:${id}`;
-  const epic = ["backflip", "bigdance", "default_dance", "floss", "worm", "sword_salute"].includes(id);
-  const rare = ["dab", "guitar", "drums", "groove", "jump_hype", "meditate", "tableflip", "zombie_walk", "spin"].includes(id);
-  const pr = withPrice(epic ? "epic" : rare ? "rare" : "common", STARTER_ITEMS.includes(key));
-  return { id, name: id.replace(/_/g, " "), rarity: pr.rarity, price: pr.price };
-});
+const EC_EMOTE_IDS = [
+  "bend_sit", "bow1", "bow2", "bps_bloop", "campfire_sit1", "club_penguin_dance",
+  "cool_sit", "cross", "floss_dance3", "grace", "headball", "headspin", "headyeet",
+  "heart", "hearthands", "hug", "hunchback", "inspect", "into_pieces", "item",
+  "jump", "jumping_jacks", "lay_down5", "lean", "lejat", "lookaround", "make_gestures",
+  "meditation_fly", "meeting", "narutonew", "nervous", "orange_justice", "penguin",
+];
+
+const EMOTES = [
+  ...EMOTE_IDS.map((id) => {
+    const key = `emote:${id}`;
+    const epic = ["backflip", "bigdance", "default_dance", "floss", "worm", "sword_salute"].includes(id);
+    const rare = ["dab", "guitar", "drums", "groove", "jump_hype", "meditate", "tableflip", "zombie_walk", "spin"].includes(id);
+    const pr = withPrice(epic ? "epic" : rare ? "rare" : "common", STARTER_ITEMS.includes(key));
+    return { id, name: id.replace(/_/g, " "), rarity: pr.rarity, price: pr.price };
+  }),
+  ...EC_EMOTE_IDS.map((id) => {
+    const fullId = `ec:${id}`;
+    const leg = ["orange_justice", "club_penguin_dance", "meditation_fly", "narutonew"].includes(id);
+    const epic = ["headspin", "floss_dance3", "jumping_jacks", "headyeet", "penguin"].includes(id);
+    const pr = withPrice(leg ? "legendary" : epic ? "epic" : "rare", false);
+    return { id: fullId, name: `${id.replace(/_/g, " ")} ★`, rarity: pr.rarity, price: pr.price };
+  }),
+];
 
 const KILL_EFFECT_IDS = [
   "totem", "lightning", "dragon", "sonic", "blood", "soul", "snow", "cloud",
   "portal", "lava", "happy", "endrod", "explosion", "void", "glow", "fire",
   "rain", "emerald",
+  "meteor", "sakura", "galaxy", "blackhole", "angel", "ice_shatter",
+  "electric", "hearts", "firework", "warden", "comet", "phantom",
 ];
 
 const KILL_EFFECTS = KILL_EFFECT_IDS.map((id) => {
   const key = `killeffect:${id}`;
-  const leg = ["dragon", "sonic", "void", "totem"].includes(id);
-  const epic = ["explosion", "soul", "portal", "emerald"].includes(id);
-  const rare = ["blood", "fire", "lava", "endrod", "glow"].includes(id);
+  const leg = ["dragon", "sonic", "void", "totem", "meteor", "galaxy", "blackhole", "warden"].includes(id);
+  const epic = ["explosion", "soul", "portal", "emerald", "sakura", "angel", "firework", "comet", "phantom"].includes(id);
+  const rare = ["blood", "fire", "lava", "endrod", "glow", "ice_shatter", "electric", "hearts"].includes(id);
   const pr = withPrice(leg ? "legendary" : epic ? "epic" : rare ? "rare" : "common", STARTER_ITEMS.includes(key));
-  return { id, name: id, rarity: pr.rarity, price: pr.price };
+  return { id, name: id.replace(/_/g, " "), rarity: pr.rarity, price: pr.price };
 });
 
 const PRICE_MAP = new Map();

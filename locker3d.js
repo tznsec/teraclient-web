@@ -414,24 +414,55 @@
     resetPose();
     let anim = EMOTE_CACHE.get(id);
     if (!anim) {
-      const r = await fetch(`assets/emotes/${id}.animation.json`).catch(() => null);
-      if (!r || !r.ok) return;
-      const json = await r.json();
-      const first = Object.values(json.animations || {})[0];
-      if (!first) return;
-      const rotations = {};
-      Object.entries(first.bones || {}).forEach(([bn, bo]) => {
-        if (!bo.rotation) return;
-        const frames = Object.entries(bo.rotation)
-          .map(([tk, val]) => ({ t: parseFloat(tk) || 0, v: parseVec(val) }))
-          .sort((a, b) => a.t - b.t);
-        if (frames.length) rotations[bn] = frames;
-      });
-      anim = {
-        length: first.animation_length || 2.0,
-        loop: first.loop === true || true,
-        rotations,
-      };
+      if (id.startsWith("ec:")) {
+        const rawId = id.slice(3);
+        const r = await fetch(`assets/emotes_ec/${rawId}.json`).catch(() => null);
+        if (!r || !r.ok) return;
+        const json = await r.json();
+        const em = json.emote;
+        if (!em || !Array.isArray(em.moves)) return;
+        const deg = !!em.degrees;
+        const mul = deg ? 1 : (180 / Math.PI);
+        const nameMap = { head: "head", torso: "body", rightArm: "right_arm", leftArm: "left_arm", rightLeg: "right_leg", leftLeg: "left_leg" };
+        const byBone = {};
+        em.moves.forEach((m) => {
+          const t = (m.tick || 0) / 20;
+          Object.entries(nameMap).forEach(([src, dst]) => {
+            const bp = m[src];
+            if (!bp || (bp.pitch === undefined && bp.yaw === undefined && bp.roll === undefined)) return;
+            byBone[dst] = byBone[dst] || {};
+            byBone[dst][t] = byBone[dst][t] || [0, 0, 0];
+            if (bp.pitch !== undefined) byBone[dst][t][0] = bp.pitch * mul;
+            if (bp.yaw !== undefined) byBone[dst][t][1] = bp.yaw * mul;
+            if (bp.roll !== undefined) byBone[dst][t][2] = bp.roll * mul;
+          });
+        });
+        const rotations = {};
+        Object.entries(byBone).forEach(([bn, map]) => {
+          const frames = Object.entries(map).map(([tk, v]) => ({ t: parseFloat(tk), v })).sort((a, b) => a.t - b.t);
+          if (frames.length) rotations[bn] = frames;
+        });
+        anim = { length: Math.max(0.5, (em.endTick || 40) / 20), loop: true, rotations };
+      } else {
+        const r = await fetch(`assets/emotes/${id}.animation.json`).catch(() => null);
+        if (!r || !r.ok) return;
+        const json = await r.json();
+        const first = Object.values(json.animations || {})[0];
+        if (!first) return;
+        const rotations = {};
+        Object.entries(first.bones || {}).forEach(([bn, bo]) => {
+          if (!bo.rotation) return;
+          const frames = Object.entries(bo.rotation)
+            .map(([tk, val]) => ({ t: parseFloat(tk) || 0, v: parseVec(val) }))
+            .sort((a, b) => a.t - b.t);
+          if (frames.length) rotations[bn] = frames;
+        });
+        anim = {
+          length: first.animation_length || 2.0,
+          loop: true,
+          rotations,
+        };
+      }
       EMOTE_CACHE.set(id, anim);
     }
     activeEmote = anim;
@@ -458,6 +489,18 @@
     fire: [0xf97316, 0xfacc15],
     rain: [0x60a5fa, 0x38bdf8],
     emerald: [0x10b981, 0x6ee7b7],
+    meteor: [0xf97316, 0xfacc15],
+    sakura: [0xf472b6, 0xfbcfe8],
+    galaxy: [0xa855f7, 0x38bdf8],
+    blackhole: [0x581c87, 0x0f172a],
+    angel: [0xffffff, 0xfef08a],
+    ice_shatter: [0xbae6fd, 0xffffff],
+    electric: [0x38bdf8, 0xe0f2fe],
+    hearts: [0xf43f5e, 0xfda4af],
+    firework: [0xfb7185, 0xfacc15],
+    warden: [0x22d3ee, 0x0e7490],
+    comet: [0x38bdf8, 0xffffff],
+    phantom: [0x67e8f9, 0x475569],
   };
 
   function previewKillEffect(id) {
