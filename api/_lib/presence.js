@@ -1,8 +1,7 @@
-const { getDb } = require("./_lib/mongo");
-const { getSessionFromReq, readJsonBody } = require("./_lib/auth");
-const { STARTER_ITEMS } = require("./_lib/catalog");
+const { getDb } = require("./mongo");
+const { getSessionFromReq, readJsonBody } = require("./auth");
+const { STARTER_ITEMS } = require("./catalog");
 
-// Active TeraClient players presence sync (lets friends see hats, wings & emotes on ANY server!)
 module.exports = async (req, res) => {
   try {
     const db = await getDb();

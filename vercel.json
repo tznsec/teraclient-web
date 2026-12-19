@@ -1,5 +1,8 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/api/presence", "destination": "/api/catalog?__fn=presence" }
+  ],
   "functions": {
     "api/*.js": {
       "memory": 256,
